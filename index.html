@@ -1,0 +1,308 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no"
+    />
+    <title>A Question For You...</title>
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+    <style overflow>
+      /* === BASE AESTHETICS === */
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+        font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+      }
+
+      body {
+        background-color: #ffe6ea;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        min-height: 100vh;
+        text-align: center;
+        overflow: hidden; /* Stops screen from scrolling when button dodges */
+        position: relative;
+      }
+
+      /* === MUSIC BUTTON === */
+      #music-btn {
+        position: absolute;
+        top: 20px;
+        right: 20px;
+        background-color: white;
+        color: #ff4d6d;
+        border: 2px solid #ffccd5;
+        padding: 10px 15px;
+        border-radius: 30px;
+        font-size: 0.9rem;
+        font-weight: bold;
+        box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+        z-index: 100;
+        cursor: pointer;
+      }
+
+      /* === CONTAINERS === */
+      .container {
+        background: white;
+        padding: 40px;
+        border-radius: 20px;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+        width: 90%;
+        max-width: 500px;
+        z-index: 10;
+        transition: opacity 0.5s ease;
+        overflow-y: auto;
+      }
+
+      /* === TYPOGRAPHY & LETTER === */
+      h1 {
+        color: #ff4d6d;
+        margin-bottom: 20px;
+        font-size: 2.2rem;
+      }
+      .letter-content {
+        text-align: left;
+        margin-bottom: 25px;
+      }
+      .letter-content p {
+        margin-bottom: 15px;
+        font-size: 1.1rem;
+        color: #444;
+        line-height: 1.6;
+      }
+
+      /* === PHOTOS === */
+      .photo-frame {
+        width: 150px;
+        height: 150px;
+        background-color: #ffccd5;
+        border-radius: 50%;
+        margin: 0 auto 20px auto;
+        overflow: hidden;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        border: 4px solid #ff4d6d;
+      }
+      .photo-frame img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+      }
+
+      /* === BUTTONS === */
+      .button-container {
+        display: flex;
+        justify-content: center;
+        gap: 15px;
+        position: relative;
+      }
+      button {
+        padding: 12px 25px;
+        font-size: 1.1rem;
+        font-weight: bold;
+        border: none;
+        border-radius: 50px;
+        cursor: pointer;
+        transition: 0.2s;
+      }
+
+      #continue-btn {
+        background-color: #ff4d6d;
+        color: white;
+        width: 100%;
+        padding: 15px;
+      }
+      #yes-btn {
+        background-color: #ff4d6d;
+        color: white;
+        box-shadow: 0 4px 15px rgba(255, 77, 109, 0.4);
+      }
+      #no-btn {
+        background-color: #f8f9fa;
+        color: #333;
+        border: 2px solid #ddd;
+      }
+
+      /* =========================================
+           MOBILE RESPONSIVENESS (The Magic Sauce) 
+           ========================================= */
+      @media (max-width: 600px) {
+        .container {
+          padding: 25px 20px;
+        } /* Less padding so text fits */
+        h1 {
+          font-size: 1.8rem;
+          margin-bottom: 15px;
+        } /* Smaller headings */
+        .letter-content p {
+          font-size: 1rem;
+          line-height: 1.5;
+          margin-bottom: 12px;
+        } /* Smaller text */
+
+        #music-btn {
+          top: 10px;
+          right: 10px;
+          padding: 8px 12px;
+          font-size: 0.8rem; /* Shrink music button so it doesn't block title */
+        }
+
+        .photo-frame {
+          width: 120px;
+          height: 120px;
+        } /* Smaller photo */
+        button {
+          padding: 10px 20px;
+          font-size: 1rem;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <audio id="bg-music" loop>
+      <source
+        src="./assets/SpotiDownloader.com - Fakira - Sanam Puri.mp3"
+        type="audio/mpeg"
+      />
+    </audio>
+    <button id="music-btn">🎵 Play Song</button>
+
+    <div id="letter-section" class="container">
+      <h1>To My Everything,</h1>
+      <div class="letter-content">
+        <p>
+          I know things have been tense between us lately, and I know you are
+          upset with me. But please trust me M.Y Sweetheart That I love you
+        </p>
+        <p>
+          I am so sorry for the times I fall short. You deserve the absolute
+          best, and I promise to keep working every single day to be the partner
+          you deserve. Please don't give up on us, and please don't ever leave
+          me alone. A life without your laugh, your guidance, and your beautiful
+          presence just isn't a life I want to live.
+        </p>
+        <p>
+          We might fight, and we might get mad, but at the end of the day, you
+          are my home. My love for you is bigger than any argument we will ever
+          have. You are my best friend, my soulmate, and my entire world.
+        </p>
+        <p>
+          So, even when you're mad at me, there is something I need you to
+          know... I'll always wait for you
+        </p>
+        <p>
+          The thing is tumne meri puri baat hi nahi sunni us din aur
+          misunderstood things... Call me yr so nahi pa raha hun
+        </p>
+      </div>
+      <button id="continue-btn">Kuch Puchu...? ❤️</button>
+    </div>
+
+    <div id="proposal-section" class="container" style="display: none">
+      <div class="photo-frame">
+        <img
+          src="./assets/WhatsApp Image 2026-03-22 at 23.09.17.jpeg"
+          alt="You and Me"
+          id="couple-photo"
+        />
+      </div>
+      <h1 id="question-text">Ranneet Chahiye?</h1>
+      <p id="sub-text">Yes kardonaa pleaseeee</p>
+      <div class="button-container">
+        <button id="yes-btn">YES!</button>
+        <button id="no-btn">No</button>
+      </div>
+    </div>
+
+    <script>
+      /* === MUSIC LOGIC === */
+      const musicBtn = document.getElementById("music-btn");
+      const bgMusic = document.getElementById("bg-music");
+      let isPlaying = false;
+
+      musicBtn.addEventListener("click", () => {
+        if (isPlaying) {
+          bgMusic.pause();
+          musicBtn.innerText = "🎵 Play Song";
+        } else {
+          bgMusic.play();
+          musicBtn.innerText = "⏸️ Pause";
+        }
+        isPlaying = !isPlaying;
+      });
+
+      /* === PAGE TRANSITION LOGIC === */
+      const letterSection = document.getElementById("letter-section");
+      const proposalSection = document.getElementById("proposal-section");
+      const continueBtn = document.getElementById("continue-btn");
+
+      continueBtn.addEventListener("click", () => {
+        letterSection.style.opacity = "0";
+        setTimeout(() => {
+          letterSection.style.display = "none";
+          proposalSection.style.display = "block";
+          void proposalSection.offsetWidth; // trigger reflow
+          proposalSection.style.opacity = "1";
+        }, 500);
+      });
+
+      /* === DODGE & CONFETTI LOGIC === */
+      const noBtn = document.getElementById("no-btn");
+      const yesBtn = document.getElementById("yes-btn");
+
+      const dodgeCursor = () => {
+        // Keep button safely inside the screen bounds
+        const maxX = window.innerWidth - noBtn.offsetWidth - 20;
+        const maxY = window.innerHeight - noBtn.offsetHeight - 20;
+        const randomX = Math.max(10, Math.floor(Math.random() * maxX));
+        const randomY = Math.max(10, Math.floor(Math.random() * maxY));
+
+        noBtn.style.position = "fixed";
+        noBtn.style.left = `${randomX}px`;
+        noBtn.style.top = `${randomY}px`;
+        noBtn.style.transition = "left 0.2s ease, top 0.2s ease";
+      };
+
+      // Triggers for both mouse and touch screens
+      noBtn.addEventListener("mouseover", dodgeCursor);
+      noBtn.addEventListener("touchstart", (e) => {
+        e.preventDefault(); // Prevents accidental clicking on mobile
+        dodgeCursor();
+      });
+
+      yesBtn.addEventListener("click", () => {
+        proposalSection.innerHTML = `
+                <h1 style="font-size: 2.5rem; margin-top: 20px;">She said YES! ❤️</h1>
+                <p style="font-size: 1.3rem; color: #ff4d6d; margin-top: 10px;">I love you so muchhhh Muskan Meri Jannn!</p>
+            `;
+
+        let duration = 3000;
+        let end = Date.now() + duration;
+
+        (function frame() {
+          confetti({
+            particleCount: 5,
+            angle: 60,
+            spread: 55,
+            origin: { x: 0 },
+            colors: ["#ff4d6d", "#ffccd5", "#ffffff"],
+          });
+          confetti({
+            particleCount: 5,
+            angle: 120,
+            spread: 55,
+            origin: { x: 1 },
+            colors: ["#ff4d6d", "#ffccd5", "#ffffff"],
+          });
+          if (Date.now() < end) requestAnimationFrame(frame);
+        })();
+      });
+    </script>
+  </body>
+</html>
+
